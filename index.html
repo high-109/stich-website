@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Manrope:wght@600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "on-secondary-fixed-variant": "#455f6b",
+                    "on-primary": "#faf7f6",
+                    "surface-container-lowest": "#ffffff",
+                    "primary-fixed-dim": "#d6d4d3",
+                    "inverse-on-surface": "#9c9d9d",
+                    "primary-fixed": "#e5e2e1",
+                    "outline-variant": "#adb3b4",
+                    "background": "#f9f9f9",
+                    "error-container": "#fe8983",
+                    "inverse-primary": "#ffffff",
+                    "primary": "#5f5e5e",
+                    "surface-dim": "#d4dbdd",
+                    "surface": "#f9f9f9",
+                    "surface-container": "#ebeeef",
+                    "on-tertiary-fixed-variant": "#5f686b",
+                    "on-tertiary-container": "#545d61",
+                    "tertiary-fixed": "#ecf5f9",
+                    "on-background": "#2d3435",
+                    "on-tertiary": "#f1fafe",
+                    "secondary-dim": "#3d5762",
+                    "on-surface-variant": "#5a6061",
+                    "on-secondary-fixed": "#29434e",
+                    "on-secondary-container": "#3c5561",
+                    "surface-container-low": "#f2f4f4",
+                    "tertiary": "#586064",
+                    "primary-container": "#e5e2e1",
+                    "inverse-surface": "#0c0f0f",
+                    "surface-container-high": "#e4e9ea",
+                    "on-secondary": "#f2faff",
+                    "error": "#9f403d",
+                    "tertiary-container": "#ecf5f9",
+                    "tertiary-fixed-dim": "#dee7eb",
+                    "on-error-container": "#752121",
+                    "on-primary-fixed": "#403f3f",
+                    "outline": "#757c7d",
+                    "on-primary-fixed-variant": "#5c5b5b",
+                    "on-tertiary-fixed": "#424b4e",
+                    "surface-container-highest": "#dde4e5",
+                    "surface-variant": "#dde4e5",
+                    "tertiary-dim": "#4c5458",
+                    "secondary-fixed": "#cbe7f5",
+                    "on-surface": "#2d3435",
+                    "surface-tint": "#5f5e5e",
+                    "surface-bright": "#f9f9f9",
+                    "secondary-fixed-dim": "#bdd9e6",
+                    "secondary": "#49636f",
+                    "on-primary-container": "#525151",
+                    "on-error": "#fff7f6",
+                    "error-dim": "#4e0309",
+                    "secondary-container": "#cbe7f5",
+                    "primary-dim": "#535252"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.125rem",
+                    "lg": "0.25rem",
+                    "xl": "0.5rem",
+                    "full": "0.75rem"
+            },
+            "fontFamily": {
+                    "headline": ["Manrope"],
+                    "body": ["Inter"],
+                    "label": ["Inter"]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .editorial-underline {
+            position: relative;
+        }
+        .editorial-underline::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background-color: currentColor;
+            transition: height 0.3s ease;
+        }
+        .editorial-underline:hover::after {
+            height: 2px;
+        }
+        .tonal-shift {
+            transition: background-color 0.5s ease;
+        }
+        .cursor-lag {
+            pointer-events: none;
+            position: fixed;
+            width: 12px;
+            height: 12px;
+            background: rgba(189, 217, 230, 0.2);
+            border-radius: 50%;
+            z-index: 9999;
+            transition: transform 0.1s ease-out;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-secondary-fixed selection:text-on-secondary-container">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 bg-white/70 backdrop-blur-xl dark:bg-zinc-950/70">
+<div class="flex justify-between items-center px-8 py-6 max-w-screen-2xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-zinc-900 dark:text-zinc-50 font-headline">
+                Aetheris Corp
+            </div>
+<div class="hidden md:flex gap-12 items-center">
+<a class="font-['Manrope'] font-bold tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors hover:opacity-80 transition-all duration-300" href="#services">Services</a>
+<a class="font-['Manrope'] font-bold tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors hover:opacity-80 transition-all duration-300" href="#portfolio">Portfolio</a>
+<a class="font-['Manrope'] font-bold tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors hover:opacity-80 transition-all duration-300" href="#about">About</a>
+<a class="font-['Manrope'] font-bold tracking-tight text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-50 transition-colors hover:opacity-80 transition-all duration-300" href="#contact">Contact</a>
+</div>
+<button class="bg-on-surface text-on-primary px-6 py-2 text-sm font-bold rounded-lg hover:opacity-80 transition-all duration-300 active:scale-95">
+                Get in Touch
+            </button>
+</div>
+</nav>
+<!-- Hero Section -->
+<header class="relative pt-40 pb-24 md:pt-60 md:pb-40 overflow-hidden">
+<div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-12 items-center">
+<div class="md:col-span-7 space-y-12">
+<h1 class="text-6xl md:text-8xl font-headline font-extrabold tracking-tighter leading-[0.9] text-on-surface">
+                    Architecting <br/> <span class="text-secondary">Digital Elegance</span>
+</h1>
+<p class="text-xl md:text-2xl text-on-surface-variant max-w-xl leading-relaxed">
+                    Aetheris Technology Group crafts bespoke software, cinematic narratives, and high-impact content for the global elite.
+                </p>
+<div class="flex gap-8 items-center pt-4">
+<button class="bg-on-surface text-on-primary px-10 py-4 font-bold rounded-md active:scale-95 transition-transform">
+                        Explore Our Work
+                    </button>
+<a class="editorial-underline font-bold text-on-surface" href="#services">View Services</a>
+</div>
+</div>
+<div class="md:col-span-5 relative group">
+<div class="aspect-[4/5] bg-surface-container-low overflow-hidden rounded-lg">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Minimalist modern corporate office interior with clean lines, large glass windows, and architectural shadows in soft daylight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCFyYqFwCfOkQihZFgABZk-F1--HMrtoCkZosnyjy1qCApTYiEBcJn3FoS4Y1SEjhkJx7eW95LSDmu3mM9f1mLI9B9kHBqDxJiXRdFQqGsosUKjZs70EUBVMUWCxtroHQJzhu9Ju1lVWHPu4UdQAoSwmh50dMX1gQlzsjJbOqXERo8FbUSi-xRoOiYmwkVOKn0OXb4VTB5dTXmYi9z9l-an5LeQBAiioYou9bmp8yx5FDqOEhEkiZiRihGQ9dWrUNXyi1HYrz_7jcGM"/>
+</div>
+<div class="absolute -bottom-6 -left-6 bg-surface-container-lowest p-8 shadow-xl max-w-xs hidden md:block">
+<span class="label-md block font-label uppercase tracking-widest text-secondary mb-2">Our Presence</span>
+<p class="text-sm text-on-surface-variant italic">"Precision in every line of code, beauty in every frame of film."</p>
+</div>
+</div>
+</div>
+</header>
+<!-- Services Bento Grid -->
+<section class="py-32 bg-surface-container-low" id="services">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="mb-20">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">What We Deliver</span>
+<h2 class="text-4xl md:text-5xl font-headline font-bold mt-4">Core Competencies</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Software -->
+<div class="md:col-span-2 bg-surface-container-lowest p-12 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors duration-300">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface">terminal</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Enterprise Software</h3>
+<p class="text-on-surface-variant leading-relaxed max-w-md">We engineer scalable, secure, and intuitive platforms designed to handle the complexity of modern global enterprises.</p>
+</div>
+<div class="mt-12 flex gap-4">
+<span class="bg-surface-container px-4 py-1 text-xs font-label uppercase tracking-wider rounded-full">Cloud Architecture</span>
+<span class="bg-surface-container px-4 py-1 text-xs font-label uppercase tracking-wider rounded-full">Full-Stack Development</span>
+</div>
+</div>
+<!-- Video -->
+<div class="bg-on-surface text-on-primary p-12 rounded-xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6">movie_edit</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Cinematic Editing</h3>
+<p class="text-primary-fixed-dim leading-relaxed">High-end video production and post-processing that tells your brand's story with visual gravitas.</p>
+</div>
+<a class="editorial-underline font-bold text-white self-start mt-8" href="#">View Reels</a>
+</div>
+<!-- Content Creation -->
+<div class="bg-surface-container-highest p-12 rounded-xl flex flex-col justify-between hover:bg-surface-container-high transition-colors duration-300">
+<div>
+<span class="material-symbols-outlined text-4xl mb-6 text-on-surface">ink_pen</span>
+<h3 class="text-3xl font-headline font-bold mb-4">Digital Content</h3>
+<p class="text-on-surface-variant leading-relaxed">Strategic narratives and visual identity systems that resonate across every digital touchpoint.</p>
+</div>
+<div class="mt-8 space-y-4">
+<div class="h-px bg-outline-variant/30 w-full"></div>
+<div class="flex justify-between items-center">
+<span class="text-sm font-label uppercase">Brand Strategy</span>
+<span class="material-symbols-outlined text-sm">arrow_forward</span>
+</div>
+</div>
+</div>
+<div class="md:col-span-2 relative group overflow-hidden rounded-xl">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Abstract visualization of data flowing through glass panels, sleek tech aesthetic, silver and blue highlights" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBaPd6ivYxSXWHZx99dOnNyuij0_7efEl0VtqZ70KZppfmZRmE9alCXCd3Imd-0cASMeCbxH63k2LNq8lU06ue0MOhxGviChaVxtYfrJ4uis3VfNH7l0UJRVcc-NeW4uU0vyIZAkMGWC_uMsvQ5I73OymvH3K9RXNd0eydM6M6ilxAgks_2bsalmoQgrnLnQt16lBXannN7MvZME6JgY-fKgJuvmo9y1_utIVOrYXY-iXdH-eaCmaQ-WzQE9Be4UN-tjUaYoVB_zep5"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-12">
+<h4 class="text-2xl font-headline font-bold text-white">Innovation is our baseline. Excellence is our standard.</h4>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- About Section -->
+<section class="py-32" id="about">
+<div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-1 md:grid-cols-12 gap-20 items-center">
+<div class="md:col-span-5 order-2 md:order-1">
+<img class="rounded-lg" data-alt="Modern geometric skyscraper reaching into a clear sky, dramatic low angle, high contrast architectural photography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC76vlf-rWZy1XcJp0getgdoWYFzUz3BDvkJT46cvhXpkuz2QppYSRbdV6_4BIPXIB1cyXFCiFhmhfLIQawH4ziux6R46LFt-nzP8O7pddO0yjrYH2JrXMijfpHNGEk-lzEidz1YKmW56yoVk1O5Z11BxvlX9i3ON5MsxPRYiSwynkWRHS0iUzWoa3l9NrAQN0QtbdOAB2gt0xH-m8xz3A9tn4cvtmjdRb9hhkut0DfRrCLY4FCebh2g9n5kD66XsVPcm24tekTGQXZ"/>
+</div>
+<div class="md:col-span-7 order-1 md:order-2">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">About Us</span>
+<h2 class="text-4xl md:text-6xl font-headline font-bold mt-4 mb-8 leading-tight">Defining the Next Era <br/> of Corporate Utility</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed mb-8">
+                    Founded in the heart of global innovation, Aetheris Technology Group was built on the premise that technical complexity should never compromise aesthetic purity. We serve as the silent engine behind many of the world's most influential brands.
+                </p>
+<div class="grid grid-cols-2 gap-12 border-t border-outline-variant/20 pt-12">
+<div>
+<div class="text-4xl font-headline font-bold text-on-surface">120+</div>
+<div class="text-sm font-label uppercase tracking-widest text-on-surface-variant mt-2">Projects Delivered</div>
+</div>
+<div>
+<div class="text-4xl font-headline font-bold text-on-surface">14</div>
+<div class="text-sm font-label uppercase tracking-widest text-on-surface-variant mt-2">Global Awards</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Portfolio/Recent Projects -->
+<section class="py-32 bg-surface" id="portfolio">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-end mb-20">
+<div class="max-w-2xl">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">Recent Projects</span>
+<h2 class="text-4xl md:text-5xl font-headline font-bold mt-4">Selected Engagements</h2>
+</div>
+<a class="editorial-underline font-bold mt-8 md:mt-0" href="#">View Archive</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-16">
+<!-- Project Card 1 -->
+<div class="group cursor-pointer">
+<div class="aspect-video bg-surface-container-low overflow-hidden rounded-lg mb-8">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Sleek laptop showing professional analytics dashboard with clean charts and graphs, silver and white theme" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANkKPuA7a4dQHicc6ezK8VLac9ghfi6Wka91ZR2onjxUi6Wx5LfrbqnIw7PDmEvVW_YYvKCrh9Vn8vKjFNe56VM5cU8wbI2yzFZQPJpO5EiteF04aoUnZPkJgLXF0qJYxSvGLxUHVT2IUvEuzjBgIeU5jb4tG4IgvaPsZ0igFaqfiuSVILoPWBV0ReqoPp2iD_XIW__0DQlCdzBrBC7kl0ypozN2bD1qyVfl9qXJCsOCTicjqnff5eGYFMRiJxasY1k3pTGvtiQ2IJ"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-2xl font-headline font-bold group-hover:text-secondary transition-colors">Luminal FinTech Dashboard</h3>
+<p class="text-on-surface-variant mt-2">UI Design &amp; Platform Engineering</p>
+</div>
+<span class="text-sm font-label text-on-surface-variant">2023</span>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group cursor-pointer">
+<div class="aspect-video bg-surface-container-low overflow-hidden rounded-lg mb-8">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Cinematic close-up of a professional camera lens with blurred urban lights in background, sharp focus, expensive feel" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDTghXF21a9506HRC-4uXDqJdYzPb7HhegJXjBvMAL4LZ9ffK5s148HjCcLoDG27YJrKm0N5ksuTqUGmggQ3UgA5QK8AW5lVlNTcdB-_Ef0ot0eyf-NAGulUxHbPAY07SymqKCg9T5IEnyIXHBc_sJyTNQsgvlgxLSSWrA6gM1kPO2mXLhHiqyX7ua-Ju3PSzD5Om0FWceAlWMF9P5fiG1mt81uDaIeo1b1DXc_UN0ffdl8vLaKVlf3se0TfyNNGR_Jh-VZ2-L5mJu"/>
+</div>
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-2xl font-headline font-bold group-hover:text-secondary transition-colors">Vanguard Identity Film</h3>
+<p class="text-on-surface-variant mt-2">Video Direction &amp; Post-Production</p>
+</div>
+<span class="text-sm font-label text-on-surface-variant">2024</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials Section (Tonal Shift) -->
+<section class="py-32 bg-zinc-900 text-white">
+<div class="max-w-screen-2xl mx-auto px-8 text-center">
+<span class="font-label text-xs uppercase tracking-[0.4em] text-zinc-500 mb-8 block">Trusted by Industry Leaders</span>
+<div class="max-w-4xl mx-auto">
+<p class="text-3xl md:text-5xl font-headline font-bold leading-tight mb-12">
+                    "Aetheris transformed our digital footprint into a visual masterpiece. Their technical prowess is matched only by their eye for detail."
+                </p>
+<div class="flex flex-col items-center">
+<div class="w-16 h-16 rounded-full overflow-hidden mb-4 bg-zinc-800">
+<img class="w-full h-full object-cover" data-alt="Portrait of a professional man in a tailored suit, soft studio lighting, authoritative expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA1xNPoRqftDZOC9owsYCs4iwc97AXOg4qb_CX1sRqZhf1hk5EJ4YWqaHMd7-ct-mCSiEc5MtotbQootaYa2ful53p8eXx8bm3LiVIjgraQ8_fqe3DvSeleF_UNlgM6u3UdTvcjbMCKpKerK5Ve9dmBWoTZiGcK83nDPRGwf2coSH9uZZ3LZrev6goRFyrVA4jKbRW4Y8d8TrqvrUyAOqOiHjJCOXYf_ruBMMH-zXNzmq9_82C2XaG0q6zwNMNyOtj-dlWp3vMJg2sa"/>
+</div>
+<p class="font-bold">Julian Vane</p>
+<p class="text-sm text-zinc-400 font-label uppercase mt-1">CTO, Meridian Global</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Meet the Team -->
+<section class="py-32">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="mb-20 text-center">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">The Collective</span>
+<h2 class="text-4xl md:text-5xl font-headline font-bold mt-4">Visionaries Behind the Code</h2>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 md:gap-16">
+<!-- Member 1 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container-low mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Professional woman with a confident expression, minimalist attire, soft architectural background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDIg44Yuq6IyNiziLKkAmIP1OYfGU3OKeysz9n_uuwEbro97pHCgSGHrUF04ANSFlEsazTWnL7BOBYeW6LqcRjlbIpPthUQXcxg7jwRTdg-MXNmx73rrR86WfElc3MpQ3QwYiw4vexFhpQNiL_TA3YWnBCubHUbmwgv5Y4dassHhH9x5gdxEW-Aeu8MyRYVmaIW0VOq5jGeoogiHn4o4mkMjpwN8mYdDkLOdPJAOumV8gGdWF_yJ7gcrR8dpsVX4R9FgWHINgga-w5E"/>
+</div>
+<h4 class="font-headline font-bold text-lg">Elena Rostova</h4>
+<p class="text-sm text-on-surface-variant font-label uppercase mt-1">Creative Director</p>
+</div>
+<!-- Member 2 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container-low mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Professional man looking thoughtful, modern office environment, high-end photography style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpmDhcFqvRtQkbxhCrbg89E1zrOkYsHaS5gNc5tjGAyqXPNrY4lMsGHuLnJ7yrNB2_3qUGY4UT6x2WeA6ud2-0sBVkL8UEUDQ5uI_KLU2PQKRd0CmgC9dwDOVUOWN3K-et7EeFyMNbihtHuFFkl5I4SrmJvA53CcIP-rIrG-S11V24EVkZ9nYtDs1_iUi_Eyq8-XOQMx4zggwXe165lFNZpDZjDRql8FziqQNQicMr3dg5OkOygJrD-KpVJuL2mydBwATMc1ewYj0e"/>
+</div>
+<h4 class="font-headline font-bold text-lg">Marcus Chen</h4>
+<p class="text-sm text-on-surface-variant font-label uppercase mt-1">Lead Engineer</p>
+</div>
+<!-- Member 3 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container-low mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Modern woman professional portrait, clean lighting, neutral background, looking at camera" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIm-huBbfZ18_YhajiI0JspftPGBXSA-CiX8PdzXo65nwy6eiAK_7CsYPyzyRDNyq9X_u55tXLlcFNQcHackaxlWF-b6jopKODAqNxqwQthpOyklhEZ8-cYdSY5lG7GJiLinSjZoIltYYOztpKQpRH3tVT9wKP58uFLI7qCLPxGIx5Ywd5c0ZvQbNBxh7qQdqnp47ymZx_s6iIiG-XISBdnmcI15IT475HMsyJXprNIqrwsPjFUWceGSjwMC0-76AN56g63mI95oMm"/>
+</div>
+<h4 class="font-headline font-bold text-lg">Sasha Grey</h4>
+<p class="text-sm text-on-surface-variant font-label uppercase mt-1">Strategy Lead</p>
+</div>
+<!-- Member 4 -->
+<div class="group">
+<div class="aspect-[3/4] bg-surface-container-low mb-6 overflow-hidden grayscale group-hover:grayscale-0 transition-all duration-500">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Portrait of a young male professional, sophisticated and minimal setting, dramatic shadows" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBY3uYLdbINSiiU4_YexOGUUpohtawMtSRDLn2C8ES2n8boxzqy6Oe5ivV2o2rwSJZM2EN-LEEGYAcgVXTMvBAT7xbWu9ztIG-JgHDRup5p9I6ll4sXTtihUznMRQFtxMBPoi0ZASHBPxM1QTsjrFM88ONSQtPe18quHwjGMa6jevsE6SgzyV2Nvnr8HtYxHN2WxeRT-XUedetmnfrklnAmxqzjQlN9rgjwBmpqcE-lcQiVIZcxhj7YxftRnTVC9viLfiU2v1T6Nnxo"/>
+</div>
+<h4 class="font-headline font-bold text-lg">Oliver Thorne</h4>
+<p class="text-sm text-on-surface-variant font-label uppercase mt-1">Visual Artist</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Our Blog -->
+<section class="py-32 bg-surface-container-low">
+<div class="max-w-screen-2xl mx-auto px-8">
+<div class="mb-20">
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">Insights</span>
+<h2 class="text-4xl font-headline font-bold mt-4">Corporate Intelligence</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<article class="group">
+<div class="aspect-[16/9] overflow-hidden rounded-lg mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Macro photo of circuit board components, glowing lights, high tech aesthetics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3Y03LeO4vF8IGRmI4QsCXVxWcOXZcvSWa8zxHr90btJFr6eUakGpc0_O8tTH5b7JzRUvwHMPGr9QIPfg8_EGxShABP9RSPBMupzh6FRHTLlJgviykAHPAPAKZULtmWFjYp7ApHQ1_FnFV-oE7ovNIWZmNEbjWrkVShIe8BKdnJXYxAHujgh6tZLmHq1lK_rLBfeIZ30KhYX43z7m1ilhXY2jxU4yl7cZIWOMCajSa0s4MZw-pGyR-tD-2J5HvTWdIiFIzDJqzDiYe"/>
+</div>
+<div class="space-y-4">
+<span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">Technology</span>
+<h3 class="text-xl font-headline font-bold group-hover:underline transition-all">The Future of AI in Cloud Infrastructure</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Exploring how neural networks are reshaping the scalability of enterprise systems.</p>
+<time class="block text-xs text-outline font-label">May 12, 2024</time>
+</div>
+</article>
+<article class="group">
+<div class="aspect-[16/9] overflow-hidden rounded-lg mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Two people working at a clean desk with large monitor, blurred office interior background, modern workplace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDKnFee2nJJ-OXfFiZz4my2OgKnkN426aIdh8wNeZ8k8QCqK3h5R2-JBDYt99AwPiJwisNLPRtgDsH-fmvT5Rs8EF22u91bvzLrE65NV05IKEorik1Wi9jpbIIIqspUw6OOOj4aLB7VMyv6xpKCWOPPYCDsDn0NLF4zOfZb_mkqwqj8bwMxJDxd81BS96hZER-IfLjHdqoIJ7-GmYX5rL3ZCIMDMKsm6vMiRH7ZkHiaTw5om-W8BnaMMSCsV4Uz12xQdiLj4Ill5Yhx"/>
+</div>
+<div class="space-y-4">
+<span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">Design</span>
+<h3 class="text-xl font-headline font-bold group-hover:underline transition-all">Minimalism as a Corporate Authority</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">How subtractive design builds trust and communicates institutional stability.</p>
+<time class="block text-xs text-outline font-label">April 28, 2024</time>
+</div>
+</article>
+<article class="group">
+<div class="aspect-[16/9] overflow-hidden rounded-lg mb-6">
+<img class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" data-alt="Top view of retro electronics and high-tech gadgets on a gray surface, organized clutter aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbbwTmzO0tNVkdTH31DBttN36agwSY2SHJ5ttZ91wz0GlHXyLhbHHS5esj3S-YTtSva713dY2_evJcbHUlVaRckpTy8MrCk4com0BnxkbxC66ppo4JXwLj5oHNrNDZoFb2v9uYfFGcGjETvYY_prC9cIV_68j6blg8VSWDYcQ4331U5agloz46CqqdpowN6iREV_QUTQ4rJWkdfE9OdNLz5IWzgSpjasCK5POTu45QaOXQOCzf4BhmqVsC1HL2ZIdhIpPvG2RMeVOg"/>
+</div>
+<div class="space-y-4">
+<span class="text-xs font-label uppercase tracking-widest text-secondary font-bold">Media</span>
+<h3 class="text-xl font-headline font-bold group-hover:underline transition-all">Cinematic Storytelling in B2B</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed">Why the emotional resonance of film is the new frontier for tech marketing.</p>
+<time class="block text-xs text-outline font-label">April 15, 2024</time>
+</div>
+</article>
+</div>
+</div>
+</section>
+<!-- Contact Section -->
+<section class="py-32" id="contact">
+<div class="max-w-screen-2xl mx-auto px-8 grid grid-cols-1 md:grid-cols-2 gap-24">
+<div>
+<span class="font-label text-sm uppercase tracking-[0.2em] text-secondary font-bold">Contact</span>
+<h2 class="text-4xl md:text-6xl font-headline font-bold mt-4 mb-8">Initiate <br/> Conversation</h2>
+<p class="text-xl text-on-surface-variant leading-relaxed mb-12">
+                    Whether you are starting a new venture or revitalizing an institution, our team is ready to discuss your architectural vision.
+                </p>
+<div class="space-y-8">
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">mail</span>
+</div>
+<div>
+<p class="text-xs font-label uppercase text-on-surface-variant">Email</p>
+<p class="font-bold">hello@aetheris.tech</p>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="w-12 h-12 rounded-full bg-surface-container flex items-center justify-center">
+<span class="material-symbols-outlined text-secondary">location_on</span>
+</div>
+<div>
+<p class="text-xs font-label uppercase text-on-surface-variant">Global HQ</p>
+<p class="font-bold">San Francisco, CA</p>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-low p-12 rounded-xl">
+<form class="space-y-8">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Name</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-colors py-2 px-0 text-on-surface" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Email</label>
+<input class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-colors py-2 px-0 text-on-surface" type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Service of Interest</label>
+<select class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-colors py-2 px-0 text-on-surface appearance-none">
+<option>Enterprise Software</option>
+<option>Cinematic Editing</option>
+<option>Digital Content</option>
+<option>Full Strategy Portfolio</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="text-xs font-label uppercase tracking-wider text-on-surface-variant">Message</label>
+<textarea class="w-full bg-transparent border-0 border-b border-outline-variant focus:ring-0 focus:border-secondary transition-colors py-2 px-0 text-on-surface resize-none" rows="4"></textarea>
+</div>
+<button class="w-full bg-on-surface text-on-primary py-5 font-bold rounded-md active:scale-[0.98] transition-transform">
+                        Send Inquiry
+                    </button>
+</form>
+</div>
+</div>
+</section>
+<!-- Footer (Shared Component) -->
+<footer class="w-full border-t border-zinc-200/50 dark:border-zinc-800/50 bg-zinc-50 dark:bg-zinc-950">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-12 px-12 py-20 max-w-screen-2xl mx-auto">
+<div class="space-y-6">
+<div class="text-lg font-bold text-zinc-900 dark:text-zinc-50 font-headline">Aetheris Technology Group</div>
+<p class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400">Architecting high-end digital environments for the world's most prestigious entities.</p>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-zinc-900 dark:text-zinc-50">Quick Links</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline-offset-4 transition-all" href="#">Privacy Policy</a></li>
+<li><a class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline-offset-4 transition-all" href="#">Terms of Service</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-zinc-900 dark:text-zinc-50">Operations</h4>
+<ul class="space-y-4">
+<li><a class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline-offset-4 transition-all" href="#">Cookie Settings</a></li>
+<li><a class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 underline-offset-4 transition-all" href="#">Global Offices</a></li>
+</ul>
+</div>
+<div>
+<h4 class="font-bold mb-6 text-zinc-900 dark:text-zinc-50">Connect</h4>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer hover:text-zinc-900">public</span>
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer hover:text-zinc-900">videocam</span>
+<span class="material-symbols-outlined text-zinc-400 cursor-pointer hover:text-zinc-900">share</span>
+</div>
+</div>
+</div>
+<div class="px-12 py-8 max-w-screen-2xl mx-auto border-t border-zinc-200/50 dark:border-zinc-800/50 text-center">
+<p class="font-['Inter'] text-sm leading-relaxed tracking-wide text-zinc-500 dark:text-zinc-400">© 2024 Aetheris Technology Group. All rights reserved.</p>
+</div>
+</footer>
+</body></html>
